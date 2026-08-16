@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;background:#12060E}
+body{margin:0;background:#F6F1EC;color:#1E0F18;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#6B0A3E;text-decoration:none}
+a:hover{color:#94235F}
+::selection{background:#6B0A3E;color:#FFF}
+@media (max-width:1160px){.v2-navlink{display:none}}
+@media (max-width:880px){#v2top,#v2-hero-inner{min-height:0 !important}}
+@media (min-width:881px) and (max-height:820px){
+  #v2-hero-inner{padding-top:72px !important;padding-bottom:28px !important}
+  #v2-hero-inner h1{font-size:clamp(32px,3.4vw,42px) !important;margin-bottom:14px !important}
+  #v2-hero-inner .v2-sub{font-size:16px !important;margin-bottom:20px !important}
+  #v2-hero-inner .v2-eyebrow{margin-bottom:16px !important}
+  #v2-hero-inner .v2-stat{padding:11px 16px !important}
+  #v2-book{padding:22px 24px !important}
+  #v2-book .v2-form-head{font-size:19px !important}
+  #v2-book .v2-bars{margin-bottom:16px !important}
+}
+#v2-rail::-webkit-scrollbar{display:none}
+@keyframes v2FadeIn{from{opacity:0}to{opacity:1}}
+@keyframes v2PopIn{from{opacity:0;transform:translateY(18px) scale(0.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+</style>
+<script src="./image-slot.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</helmet>
+
+<nav data-screen-label="Sticky nav" style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;padding:18px 24px;pointer-events:none">
+  <div id="v2-pill" style="pointer-events:auto;width:100%;max-width:1440px;display:flex;align-items:center;gap:32px;padding:12px 14px 12px 24px;border-radius:999px;background:rgba(18,6,14,0.55);border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:background .4s ease,box-shadow .4s ease,border-color .4s ease;box-sizing:border-box">
+    <a href="#v2top" style="display:flex;align-items:center;flex-shrink:0"><img src="uploads/logo-text.png" alt="hD Lawyers, No Win No Fee" style="height:54px;width:auto;display:block"></a>
+    <div style="display:flex;gap:28px;align-items:center;margin-left:auto">
+      <a class="v2-navlink" href="#v2-services" style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.7);white-space:nowrap;transition:color .25s ease" style-hover="color:#FFFFFF">Services</a>
+      <a class="v2-navlink" href="#v2-fee" style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.7);white-space:nowrap;transition:color .25s ease" style-hover="color:#FFFFFF">No win, no fee</a>
+      <a class="v2-navlink" href="#v2-process" style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.7);white-space:nowrap;transition:color .25s ease" style-hover="color:#FFFFFF">Process</a>
+      <a class="v2-navlink" href="#v2-locations" style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.7);white-space:nowrap;transition:color .25s ease" style-hover="color:#FFFFFF">Locations</a>
+      <a class="v2-navlink" href="#v2-faq" style="font-size:14px;font-weight:500;color:rgba(255,255,255,0.7);white-space:nowrap;transition:color .25s ease" style-hover="color:#FFFFFF">Questions</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-shrink:0">
+      <a href="tel:1300529946" style="display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#FFFFFF;white-space:nowrap;padding:9px 14px;border-radius:999px;transition:background .25s ease" style-hover="background:rgba(255,255,255,0.1)"><span style="width:6px;height:6px;border-radius:50%;background:#D8A86A;display:block"></span>1300 529 946</a>
+      <button onClick="{{ openBooking }}" style="background:#D8A86A;color:#1E0F18;font-size:14px;font-weight:600;padding:12px 22px;border-radius:999px;white-space:nowrap;border:none;cursor:pointer;transition:all .3s cubic-bezier(.2,.7,.3,1)" style-hover="background:#FFFFFF;transform:translateY(-1px)">Book appointment</button>
+    </div>
+  </div>
+</nav>
+
+<header id="v2top" data-screen-label="Hero" style="position:relative;min-height:100vh;background:#12060E;color:#FFFFFF;box-sizing:border-box">
+  <div style="position:absolute;inset:0;overflow:hidden">
+    <div data-v2-heroimg style="position:absolute;inset:-5%;will-change:transform">
+      <image-slot id="v2-hero" shape="rect" src="assets/hero-office.png" placeholder="Hero photo, lawyer with client"></image-slot>
+    </div>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(96deg,#12060E 0%,rgba(18,6,14,0.94) 38%,rgba(18,6,14,0.72) 62%,rgba(18,6,14,0.5) 100%);pointer-events:none"></div>
+  <div id="v2-hero-inner" style="position:relative;min-height:100vh;max-width:1440px;margin:0 auto;padding:96px 40px 44px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr));gap:40px;align-items:center">
+    <div>
+      <div data-v2-fade class="v2-eyebrow" style="display:flex;align-items:center;gap:14px;margin-bottom:26px">
+        <span style="width:40px;height:1px;background:#D8A86A;display:block"></span>
+        <p style="margin:0;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#D8A86A">Brisbane · Ipswich · Gold Coast</p>
+      </div>
+      <h1 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(40px,4.6vw,62px);line-height:1.05;letter-spacing:-0.03em;margin:0 0 24px;color:#FFFFFF">
+        <span style="display:block;overflow:hidden;padding-bottom:2px"><span class="v2-line" style="display:block">Injured, and out of pocket</span></span>
+        <span style="display:block;overflow:hidden;padding-bottom:4px"><span class="v2-line" style="display:block;color:#D8A86A">through no fault of your own?</span></span>
+      </h1>
+      <p data-v2-fade class="v2-sub" style="font-size:18px;line-height:1.6;color:rgba(255,255,255,0.7);margin:0 0 32px;max-width:520px;text-wrap:pretty">We run work and road accident compensation claims across South East Queensland. Your first appointment is free, and we work on no win, no fee.</p>
+      <div data-v2-fade style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.14);max-width:540px">
+        <div class="v2-stat" style="background:rgba(18,6,14,0.86);padding:18px 20px">
+          <p style="margin:0 0 3px;font-family:'Schibsted Grotesk',sans-serif;font-size:23px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">$0</p>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.55)">Upfront, and nothing if we lose</p>
+        </div>
+        <div class="v2-stat" style="background:rgba(18,6,14,0.86);padding:18px 20px">
+          <p style="margin:0 0 3px;font-family:'Schibsted Grotesk',sans-serif;font-size:23px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">3 yrs</p>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.55)">Usual Queensland limit, some are shorter</p>
+        </div>
+        <div class="v2-stat" style="background:rgba(18,6,14,0.86);padding:18px 20px">
+          <p style="margin:0 0 3px;font-family:'Schibsted Grotesk',sans-serif;font-size:23px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">3 cities</p>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.55)">Plus home and hospital visits</p>
+        </div>
+      </div>
+    </div>
+    <div id="v2-book" data-v2-fade style="justify-self:end;width:100%;max-width:480px;background:rgba(28,12,21,0.82);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:6px;padding:32px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,0.45)">
+      <dc-import name="BookingForm" hint-size="100%,400px"></dc-import>
+    </div>
+  </div>
+</header>
+
+<section id="v2-services" data-screen-label="Services" style="background:linear-gradient(168deg,#FFFFFF 0%,#F7EDE6 38%,#EFDFD5 72%,#E8D4C8 100%)">
+  <div style="position:relative;padding:104px 0 96px">
+    <div data-v2-rise style="max-width:1440px;margin:0 auto 44px;padding:0 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap">
+      <div>
+        <p style="margin:0 0 16px;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#A0713C">Our services</p>
+        <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-0.03em;margin:0;color:#1E0F18">What we claim for</h2>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button onClick="{{ railPrev }}" aria-label="Previous service" style="width:48px;height:48px;border-radius:999px;border:1px solid rgba(30,15,24,0.22);background:transparent;color:#1E0F18;font-size:18px;cursor:pointer;transition:all .3s cubic-bezier(.2,.7,.3,1)" style-hover="background:#6B0A3E;border-color:#6B0A3E;color:#FFFFFF;transform:translateY(-2px)">←</button>
+        <button onClick="{{ railNext }}" aria-label="Next service" style="width:48px;height:48px;border-radius:999px;border:1px solid rgba(30,15,24,0.22);background:transparent;color:#1E0F18;font-size:18px;cursor:pointer;transition:all .3s cubic-bezier(.2,.7,.3,1)" style-hover="background:#6B0A3E;border-color:#6B0A3E;color:#FFFFFF;transform:translateY(-2px)">→</button>
+      </div>
+    </div>
+    <div id="v2-rail" ref="{{ railRef }}" style="display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:none">
+      <div style="display:flex;gap:0">
+        <article style="flex:0 0 min(1140px,92vw);padding:0 40px;box-sizing:border-box;scroll-snap-align:start">
+          <p style="margin:0 0 24px;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#A0713C">Service 01 / 02</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:44px;align-items:center">
+            <div>
+              <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-0.03em;margin:0 0 20px;color:#1E0F18">Road &amp; car accidents</h3>
+              <p style="font-size:17.5px;line-height:1.65;color:#5C4552;margin:0 0 26px;max-width:460px;text-wrap:pretty">Drivers, passengers, riders, cyclists and pedestrians hurt on Queensland roads. Your CTP claim is made against the at-fault driver's insurer, not the driver personally.</p>
+              <button onClick="{{ openBooking }}" style="background:none;border:none;padding:0 0 3px;cursor:pointer;color:#6B0A3E;font-size:15px;font-weight:600;border-bottom:1px solid rgba(107,10,62,0.35);transition:all .25s ease" style-hover="border-color:#6B0A3E;color:#94235F">Start a road accident claim</button>
+            </div>
+            <div style="height:400px;overflow:hidden;border-radius:4px"><image-slot id="v2-claim-road" shape="rect" src="assets/road-accident.png" placeholder="Road accident photo"></image-slot></div>
+          </div>
+        </article>
+        <article style="flex:0 0 min(1140px,92vw);padding:0 40px;box-sizing:border-box;scroll-snap-align:start">
+          <p style="margin:0 0 24px;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#A0713C">Service 02 / 02</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:44px;align-items:center">
+            <div>
+              <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-0.03em;margin:0 0 20px;color:#1E0F18">Work accidents</h3>
+              <p style="font-size:17.5px;line-height:1.65;color:#5C4552;margin:0 0 26px;max-width:460px;text-wrap:pretty">Hurt at work, on site, or travelling for work. We handle WorkCover statutory claims and common law damages, and we tell you which one applies to you before you commit to anything.</p>
+              <button onClick="{{ openBooking }}" style="background:none;border:none;padding:0 0 3px;cursor:pointer;color:#6B0A3E;font-size:15px;font-weight:600;border-bottom:1px solid rgba(107,10,62,0.35);transition:all .25s ease" style-hover="border-color:#6B0A3E;color:#94235F">Start a work accident claim</button>
+            </div>
+            <div style="height:400px;overflow:hidden;border-radius:4px"><image-slot id="v2-claim-work" shape="rect" src="assets/work-accident.png" placeholder="Workplace photo, site or warehouse"></image-slot></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v2-fee" data-screen-label="No win no fee" style="background:#FFFFFF;border-top:1px solid #E8DCD2">
+  <div style="max-width:1440px;margin:0 auto;padding:120px 40px">
+    <div data-v2-rise style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:64px;align-items:end;margin-bottom:72px">
+      <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(38px,4vw,56px);line-height:1.05;letter-spacing:-0.03em;margin:0;color:#1E0F18">If we don't win,<br><span style="color:#6B0A3E">you don't pay.</span></h2>
+      <p style="font-size:18px;line-height:1.7;color:#5C4552;margin:0;max-width:480px;text-wrap:pretty">No win, no fee isn't buried in our fine print. It's printed on our logo. The fee agreement is in writing before any work starts, so you know where you stand from the first day.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));border-top:1px solid #E8DCD2">
+      <div data-v2-rise style="border-bottom:1px solid #E8DCD2;padding:36px 36px 40px 0">
+        <p style="margin:0 0 14px;font-family:'Schibsted Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.1em;color:#A0713C">01</p>
+        <p style="margin:0 0 8px;font-family:'Schibsted Grotesk',sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#1E0F18">In writing, up front</p>
+        <p style="margin:0;font-size:15.5px;line-height:1.65;color:#5C4552">Signed before we begin, in plain English. No hourly rate surprises at the end.</p>
+      </div>
+      <div data-v2-rise style="border-bottom:1px solid #E8DCD2;padding:36px;border-left:1px solid #E8DCD2">
+        <p style="margin:0 0 14px;font-family:'Schibsted Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.1em;color:#A0713C">02</p>
+        <p style="margin:0 0 8px;font-family:'Schibsted Grotesk',sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#1E0F18">Nothing while it runs</p>
+        <p style="margin:0;font-size:15.5px;line-height:1.65;color:#5C4552">You pay no professional fees while your claim is on foot, however long it takes.</p>
+      </div>
+      <div data-v2-rise style="border-bottom:1px solid #E8DCD2;padding:36px 0 40px 36px;border-left:1px solid #E8DCD2">
+        <p style="margin:0 0 14px;font-family:'Schibsted Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.1em;color:#A0713C">03</p>
+        <p style="margin:0 0 8px;font-family:'Schibsted Grotesk',sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#1E0F18">Free first appointment</p>
+        <p style="margin:0;font-size:15.5px;line-height:1.65;color:#5C4552">Phone, office, your kitchen table or your hospital bed. Whichever is easier for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v2-process" data-screen-label="Process" style="background:#F6F1EC;border-top:1px solid #E8DCD2;border-bottom:1px solid #E8DCD2">
+  <div style="max-width:1440px;margin:0 auto;padding:120px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:72px;align-items:start">
+    <div data-v2-rise style="position:sticky;top:120px">
+      <p style="margin:0 0 20px;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#A0713C">The process</p>
+      <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,3.6vw,48px);line-height:1.06;letter-spacing:-0.03em;margin:0 0 24px;color:#1E0F18">Three steps.<br>We take the hard ones.</h2>
+      <p style="font-size:17px;line-height:1.7;color:#5C4552;margin:0 0 32px;max-width:420px;text-wrap:pretty">You deal with the same lawyer from the first phone call to the day your compensation lands.</p>
+      <button onClick="{{ openBooking }}" style="background:none;border:none;padding:0 0 3px;cursor:pointer;color:#6B0A3E;font-size:15px;font-weight:600;border-bottom:1px solid rgba(107,10,62,0.35);transition:all .25s ease" style-hover="color:#94235F;border-color:#6B0A3E">Book your free appointment</button>
+    </div>
+    <div>
+      <div data-v2-rise style="display:grid;grid-template-columns:auto 1fr;gap:32px;padding-bottom:48px;border-bottom:1px solid #DCCEC3">
+        <p style="margin:0;font-family:'Schibsted Grotesk',sans-serif;font-size:32px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:#D9C3B2">01</p>
+        <div>
+          <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.02em;margin:0 0 12px;color:#1E0F18">Tell us what happened</h3>
+          <p style="margin:0;font-size:16.5px;line-height:1.7;color:#5C4552;max-width:520px;text-wrap:pretty">Book online, call us, or we come to you. We listen, ask a handful of questions, and tell you honestly whether the claim is worth running.</p>
+        </div>
+      </div>
+      <div data-v2-rise style="display:grid;grid-template-columns:auto 1fr;gap:32px;padding:48px 0;border-bottom:1px solid #DCCEC3">
+        <p style="margin:0;font-family:'Schibsted Grotesk',sans-serif;font-size:32px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:#D9C3B2">02</p>
+        <div>
+          <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.02em;margin:0 0 12px;color:#1E0F18">We build the case</h3>
+          <p style="margin:0;font-size:16.5px;line-height:1.7;color:#5C4552;max-width:520px;text-wrap:pretty">Evidence, medical reports, insurer negotiations, deadlines. We carry all of it and keep you updated in language that doesn't need translating.</p>
+        </div>
+      </div>
+      <div data-v2-rise style="display:grid;grid-template-columns:auto 1fr;gap:32px;padding-top:48px">
+        <p style="margin:0;font-family:'Schibsted Grotesk',sans-serif;font-size:32px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:#D9C3B2">03</p>
+        <div>
+          <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.02em;margin:0 0 12px;color:#1E0F18">You get paid</h3>
+          <p style="margin:0;font-size:16.5px;line-height:1.7;color:#5C4552;max-width:520px;text-wrap:pretty">Most claims settle well before a courtroom. When yours settles, the money is yours, and our fee only comes out of it if we won.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ showTestimonials }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Testimonials" style="background:#FFFFFF">
+  <div style="max-width:1440px;margin:0 auto;padding:120px 40px">
+    <div data-v2-rise style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:64px;align-items:start">
+      <div style="height:520px;overflow:hidden;border-radius:4px"><image-slot id="v2-client" shape="rect" src="assets/client-portrait.png" placeholder="Client portrait, natural light"></image-slot></div>
+      <div>
+        <p style="margin:0 0 40px;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#A0713C">What clients say</p>
+        <figure style="margin:0 0 44px;padding-bottom:44px;border-bottom:1px solid #E8DCD2">
+          <blockquote style="margin:0 0 20px;font-family:'Schibsted Grotesk',sans-serif;font-weight:400;font-size:27px;line-height:1.35;letter-spacing:-0.02em;color:#1E0F18;text-wrap:pretty">"After my accident I had no idea where to start. Everything was explained in plain English, and they dealt with the insurer so I could get on with getting better."</blockquote>
+          <figcaption style="font-size:14.5px;color:#8A7280"><span style="font-weight:600;color:#5C4552">M. Thompson, Ipswich</span> · Road accident claim</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <blockquote style="margin:0 0 16px;font-size:17.5px;line-height:1.7;color:#5C4552;text-wrap:pretty">"I put off calling for months because I assumed lawyers would cost a fortune. The first meeting was free and I paid nothing until the claim settled."</blockquote>
+          <figcaption style="font-size:14.5px;color:#8A7280"><span style="font-weight:600;color:#5C4552">D. Ferreira, Gold Coast</span> · Work accident claim</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<section id="v2-locations" data-screen-label="Locations" style="background:#F6F1EC;border-top:1px solid #E8DCD2">
+  <div style="max-width:1440px;margin:0 auto;padding:120px 40px">
+    <div data-v2-rise style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px">
+      <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,3.6vw,48px);line-height:1.06;letter-spacing:-0.03em;margin:0;color:#1E0F18">South East Queensland,<br>covered.</h2>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:#5C4552;max-width:360px">Can't get to an office? We do home and hospital visits across all three regions at no extra cost.</p>
+    </div>
+    <div style="border-top:1px solid #DCCEC3">
+      <button onClick="{{ openBooking }}" style="width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #DCCEC3;cursor:pointer;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px;align-items:baseline;padding:36px 8px;transition:all .35s cubic-bezier(.2,.7,.3,1)" style-hover="background:#FFFFFF;padding-left:20px">
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:32px;letter-spacing:-0.03em;margin:0;color:#6B0A3E">Brisbane</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#5C4552">Appointments in the CBD and across greater Brisbane, or we come to you.</p>
+        <span style="font-size:14px;font-weight:600;color:#A0713C;justify-self:end">Book here →</span>
+      </button>
+      <button onClick="{{ openBooking }}" style="width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #DCCEC3;cursor:pointer;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px;align-items:baseline;padding:36px 8px;transition:all .35s cubic-bezier(.2,.7,.3,1)" style-hover="background:#FFFFFF;padding-left:20px">
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:32px;letter-spacing:-0.03em;margin:0;color:#6B0A3E">Ipswich</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#5C4552">Local to Ipswich and the western corridor, with same week appointments.</p>
+        <span style="font-size:14px;font-weight:600;color:#A0713C;justify-self:end">Book here →</span>
+      </button>
+      <button onClick="{{ openBooking }}" style="width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #DCCEC3;cursor:pointer;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px;align-items:baseline;padding:36px 8px;transition:all .35s cubic-bezier(.2,.7,.3,1)" style-hover="background:#FFFFFF;padding-left:20px">
+        <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:32px;letter-spacing:-0.03em;margin:0;color:#6B0A3E">Gold Coast</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#5C4552">From Southport to Coolangatta and everywhere in between.</p>
+        <span style="font-size:14px;font-weight:600;color:#A0713C;justify-self:end">Book here →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="v2-faq" data-screen-label="FAQ" style="background:#FFFFFF">
+  <div style="max-width:1000px;margin:0 auto;padding:120px 40px">
+    <div data-v2-rise style="margin-bottom:56px">
+      <p style="margin:0 0 20px;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#A0713C">Questions we get daily</p>
+      <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,3.6vw,48px);line-height:1.06;letter-spacing:-0.03em;margin:0;color:#1E0F18">Answered straight.</h2>
+    </div>
+    <div data-v2-rise style="border-top:1px solid #E8DCD2">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <div style="border-bottom:1px solid #E8DCD2">
+          <button onClick="{{ f.toggle }}" style="width:100%;background:none;border:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:baseline;padding:28px 4px;text-align:left">
+            <span style="{{ f.numStyle }}">{{ f.num }}</span>
+            <span style="{{ f.qStyle }}">{{ f.q }}</span>
+            <span style="{{ f.iconStyle }}">+</span>
+          </button>
+          <div style="{{ f.bodyStyle }}">
+            <div style="overflow:hidden;min-height:0">
+              <p style="margin:0;padding:0 4px 30px 62px;font-size:16.5px;line-height:1.75;color:#5C4552;max-width:760px;text-wrap:pretty">{{ f.a }}</p>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Closing" style="background:#12060E">
+  <div style="max-width:1440px;margin:0 auto;padding:120px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:72px;align-items:center">
+    <div data-v2-rise>
+      <img src="uploads/logo-text.png" alt="hD Lawyers, No Win No Fee" style="height:72px;display:block;margin:0 0 36px">
+      <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:clamp(38px,4vw,54px);line-height:1.05;letter-spacing:-0.03em;margin:0 0 22px;color:#FFFFFF">Tell us what<br><span style="color:#D8A86A">happened.</span></h2>
+      <p style="font-size:18px;line-height:1.7;color:rgba(255,255,255,0.68);margin:0 0 36px;max-width:480px;text-wrap:pretty">Open the booking form or pick up the phone. Either way you speak with a lawyer, and it costs you nothing.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <button onClick="{{ openBooking }}" style="background:#D8A86A;color:#1E0F18;font-size:16px;font-weight:600;padding:19px 34px;border-radius:3px;border:none;cursor:pointer;transition:all .3s cubic-bezier(.2,.7,.3,1)" style-hover="background:#FFFFFF;transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,0.4)">Book your free appointment</button>
+        <a href="tel:1300529946" style="color:#FFFFFF;font-size:16px;font-weight:600;padding:18px 30px;border-radius:3px;border:1px solid rgba(255,255,255,0.28);transition:all .3s ease" style-hover="border-color:#D8A86A;background:rgba(216,168,106,0.1)">Call 1300 529 946</a>
+      </div>
+      <p style="margin:30px 0 0;font-size:13.5px;color:rgba(255,255,255,0.45)">Weekdays 8:30am to 5:00pm. After hours appointments by arrangement.</p>
+    </div>
+    <div data-v2-rise style="border:1px solid rgba(255,255,255,0.16);padding:44px">
+      <p style="margin:0 0 28px;font-size:11.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#D8A86A">What happens when you call</p>
+      <div style="display:grid;gap:24px">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start">
+          <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.08em;color:#D8A86A;line-height:1.6">01</span>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,0.78)">You speak with a lawyer, not a call centre or an intake script.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start">
+          <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.08em;color:#D8A86A;line-height:1.6">02</span>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,0.78)">We tell you whether you have a claim and roughly what it is worth.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start">
+          <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.08em;color:#D8A86A;line-height:1.6">03</span>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,0.78)">If it is not worth running, we say so. No pressure and no fee.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer" style="background:#0C040A">
+  <div style="max-width:1440px;margin:0 auto;padding:64px 40px 40px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,0.12)">
+      <div>
+        <p style="margin:0 0 14px;font-family:'Schibsted Grotesk',sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF">Harry Day Lawyers</p>
+        <p style="margin:0;font-size:14px;line-height:1.7;color:rgba(255,255,255,0.5);max-width:320px">Personal injury compensation lawyers for work and road accidents. Brisbane, Ipswich and the Gold Coast.</p>
+      </div>
+      <div>
+        <p style="margin:0 0 16px;font-size:11.5px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#A0713C">Services</p>
+        <div style="display:grid;gap:10px">
+          <a href="#v2-services" style="font-size:14.5px;color:rgba(255,255,255,0.66)" style-hover="color:#D8A86A">Road &amp; car accidents</a>
+          <a href="#v2-services" style="font-size:14.5px;color:rgba(255,255,255,0.66)" style-hover="color:#D8A86A">Work accidents</a>
+          <a href="#v2-fee" style="font-size:14.5px;color:rgba(255,255,255,0.66)" style-hover="color:#D8A86A">No win, no fee</a>
+          <a href="#v2-faq" style="font-size:14.5px;color:rgba(255,255,255,0.66)" style-hover="color:#D8A86A">Questions</a>
+        </div>
+      </div>
+      <div>
+        <p style="margin:0 0 16px;font-size:11.5px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#A0713C">Contact</p>
+        <div style="display:grid;gap:10px;justify-items:start">
+          <a href="tel:1300529946" style="font-size:15px;font-weight:600;color:#FFFFFF" style-hover="color:#D8A86A">1300 529 946</a>
+          <span style="font-size:14.5px;color:rgba(255,255,255,0.66)">Brisbane · Ipswich · Gold Coast</span>
+          <button onClick="{{ openBooking }}" style="background:none;border:none;padding:0;cursor:pointer;font-size:14.5px;color:rgba(255,255,255,0.66);transition:color .25s ease" style-hover="color:#D8A86A">Book an appointment</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:26px">
+      <p style="margin:0;font-size:12.5px;color:rgba(255,255,255,0.38)">© {{ year }} Harry Day Lawyers. All rights reserved.</p>
+      <p style="margin:0;font-size:12.5px;color:rgba(255,255,255,0.38)">Liability limited by a scheme approved under professional standards legislation.</p>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ bookingOpen }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Booking popup" onClick="{{ closeBooking }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,3,6,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;overflow-y:auto;animation:v2FadeIn .25s ease">
+  <div onClick="{{ stop }}" style="position:relative;width:100%;max-width:520px;margin:auto;background:#1C0C15;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:36px;box-sizing:border-box;box-shadow:0 40px 100px rgba(0,0,0,0.6);animation:v2PopIn .35s cubic-bezier(.2,.7,.3,1)">
+    <button onClick="{{ closeBooking }}" aria-label="Close booking form" style="position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.75);font-size:17px;line-height:1;cursor:pointer;transition:all .25s ease" style-hover="background:#D8A86A;border-color:#D8A86A;color:#1E0F18;transform:rotate(90deg)">✕</button>
+    <dc-import name="BookingForm" hint-size="100%,400px"></dc-import>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showTestimonials&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+class Component extends DCLogic {
+  state = { open: 0, bookingOpen: false };
+  rail = React.createRef();
+  componentDidMount() { this._own = []; this.initFx(); document.addEventListener('keydown', this.onKey); }
+  onKey = (e) => { if (e.key === 'Escape' && this.state.bookingOpen) this.setBooking(false); };
+  railBy(dir) {
+    const el = this.rail.current;
+    if (!el) return;
+    const panel = el.querySelector('article');
+    const step = panel ? panel.getBoundingClientRect().width : el.clientWidth * 0.9;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+  initFx(tries = 0) {
+    const g = window.gsap;
+    if (!g) { if (tries < 40) this._retry = setTimeout(() => this.initFx(tries + 1), 150); return; }
+
+    g.from('.v2-line', { yPercent: 108, duration: 1.1, ease: 'power4.out', stagger: 0.12, delay: 0.15 });
+    g.from('[data-v2-fade]', { opacity: 0, y: 22, duration: 0.9, ease: 'power3.out', stagger: 0.09, delay: 0.5 });
+
+    const blocks = Array.prototype.slice.call(document.querySelectorAll('[data-v2-rise]'));
+    if ('IntersectionObserver' in window) {
+      this._io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting || en.target.dataset.v2Played) return;
+          en.target.dataset.v2Played = '1';
+          obs.unobserve(en.target);
+          g.fromTo(en.target, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'opacity,transform' });
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+      blocks.forEach((el) => this._io.observe(el));
+    }
+
+    const heroImg = document.querySelector('[data-v2-heroimg]');
+    const header = heroImg ? heroImg.closest('header') : null;
+    const pill = document.getElementById('v2-pill');
+    this._onScroll = () => {
+      const y = window.scrollY;
+      if (heroImg && header) {
+        const h = header.offsetHeight || 1;
+        heroImg.style.transform = 'translateY(' + Math.max(0, Math.min(1, y / h)) * 7 + '%)';
+      }
+      if (pill) {
+        const past = y > 80;
+        pill.style.background = past ? 'rgba(18,6,14,0.92)' : 'rgba(18,6,14,0.55)';
+        pill.style.boxShadow = past ? '0 14px 40px rgba(0,0,0,0.4)' : 'none';
+        pill.style.borderColor = past ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.14)';
+      }
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    clearTimeout(this._retry);
+    if (this._io) this._io.disconnect();
+    document.removeEventListener('keydown', this.onKey);
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    document.body.style.overflow = '';
+  }
+  setBooking(on) {
+    document.body.style.overflow = on ? 'hidden' : '';
+    this.setState({ bookingOpen: on });
+  }
+  renderVals() {
+    const data = [
+      { q: 'What will it cost me?', a: "Nothing to start, and nothing along the way. We run claims on a no win, no fee basis: if we don't win, you don't pay our professional fees. The agreement goes in writing before we begin, so there are no surprises at the end." },
+      { q: 'How long do I have to make a claim?', a: "In Queensland most personal injury claims must be started within three years of the accident. Several notice periods are much shorter than that, especially for road accidents, so call early. Checking costs you nothing and missing a deadline can cost you everything." },
+      { q: 'How much is my claim worth?', a: "It depends on your injuries, your treatment, time off work, and how the accident affects your future earning. At your free first appointment we give you a realistic range rather than a number picked to impress you." },
+      { q: 'Will I have to go to court?', a: "Almost certainly not. Most Queensland compensation claims settle at a conference well before trial. If yours is one of the few that needs a courtroom, we prepare you properly and stay beside you throughout." },
+      { q: 'What if the accident was partly my fault?', a: "You may still have a claim. Compensation can be reduced by your share of the blame, but reduced is not the same as nothing. Tell us what happened and we will give you a straight answer." }
+    ];
+    const open = this.state.open;
+    const faqs = data.map((d, i) => ({
+      ...d,
+      num: String(i + 1).padStart(2, '0'),
+      toggle: () => this.setState((st) => ({ open: st.open === i ? -1 : i })),
+      numStyle: { fontFamily: "'Schibsted Grotesk',sans-serif", fontSize: '14px', fontWeight: 600, letterSpacing: '0.08em', color: open === i ? '#6B0A3E' : '#A0713C', width: '38px', transition: 'color .25s ease' },
+      qStyle: { fontFamily: "'Schibsted Grotesk',sans-serif", fontSize: '19px', fontWeight: 600, letterSpacing: '-0.02em', color: open === i ? '#6B0A3E' : '#1E0F18', transition: 'color .25s ease' },
+      iconStyle: { fontSize: '24px', fontWeight: 300, color: '#A0713C', lineHeight: 1, transform: open === i ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'transform .35s cubic-bezier(.2,.7,.3,1)', flexShrink: 0 },
+      bodyStyle: { display: 'grid', gridTemplateRows: open === i ? '1fr' : '0fr', transition: 'grid-template-rows .4s cubic-bezier(.4,0,.2,1)' }
+    }));
+    return {
+      faqs, year: new Date().getFullYear(),
+      showTestimonials: this.props.showTestimonials ?? true,
+      bookingOpen: this.state.bookingOpen,
+      openBooking: () => this.setBooking(true),
+      closeBooking: () => this.setBooking(false),
+      stop: (e) => e.stopPropagation(),
+      railRef: this.rail,
+      railPrev: () => this.railBy(-1),
+      railNext: () => this.railBy(1)
+    };
+  }
+}
+</script>
+</body>
+</html>
